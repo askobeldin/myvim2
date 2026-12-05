@@ -1,4 +1,4 @@
-" Last change: 2026-11-22 17:58:09
+" Last change: 2026-12-05 20:53:58
 "
 "
 " Section variables {{{
@@ -603,6 +603,17 @@ endif
 let path_to_wiki = '$HOME/vimwiki'
 let g:vimwiki_ext2syntax = {'.wiki': 'default'}
 
+let g:vimwiki_use_calendar = 1
+let g:vimwiki_global_ext = 1 
+let g:vimwiki_folding = 'custom'
+let g:vimwiki_hl_cb_checked = 0
+
+let g:vimwiki_diary_months = {
+      \ 1: 'Январь', 2: 'Февраль', 3: 'Март',
+      \ 4: 'Апрель', 5: 'Май', 6: 'Июнь',
+      \ 7: 'Июль', 8: 'Август', 9: 'Сентябрь',
+      \ 10: 'Октябрь', 11: 'Ноябрь', 12: 'Декабрь'
+      \ }
 
 " my personal wiki
 let wiki_1 = {}
@@ -623,10 +634,6 @@ let wiki_2.ext = '.wiki'
 let wiki_2.links_space_char = '_'
 
 let g:vimwiki_list = [wiki_1, wiki_2]
-let g:vimwiki_use_calendar = 1
-
-let g:vimwiki_global_ext = 1 
-let g:vimwiki_folding = 'custom'
 
 function! VimwikiFoldLevelCustom(lnum)
   let pounds = strlen(matchstr(getline(a:lnum), '^#\+'))
