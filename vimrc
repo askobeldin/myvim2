@@ -1,4 +1,4 @@
-" Last change: 2026-12-05 20:53:58
+" Last change: 2026-12-06 20:50:32
 "
 "
 " Section variables {{{
@@ -623,6 +623,10 @@ let wiki_1.name = 'My personal wiki'
 let wiki_1.syntax = 'default'
 let wiki_1.ext = '.wiki'
 let wiki_1.links_space_char = '_'
+let wiki_1.template_ext = '.html'
+let wiki_1.template_path = expand(vimDir . '/myvimwiki/')
+let wiki_1.template_default = 'page'
+let wiki_1.css_name = 'base.css'
 
 " my work wiki
 let wiki_2 = {}
@@ -632,6 +636,10 @@ let wiki_2.name = 'My work wiki'
 let wiki_2.syntax = 'default'
 let wiki_2.ext = '.wiki'
 let wiki_2.links_space_char = '_'
+" let wiki_2.template_ext = 'html'
+" let wiki_2.template_path = expand(vimDir . '/myvimwiki/templates')
+" let wiki_2.template_default = expand(vimDir . '/myvimwiki/templates/page.html')
+" let wiki_2.css_name = expand(vimDir . '/myvimwiki/css/base.css')
 
 let g:vimwiki_list = [wiki_1, wiki_2]
 
