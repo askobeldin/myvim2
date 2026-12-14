@@ -1,4 +1,4 @@
-" Last change: 2026-12-06 20:50:32
+" Last change: 2026-12-14 11:50:58
 "
 "
 " Section variables {{{
@@ -597,7 +597,6 @@ else
   let g:slimv_swank_cmd = '! xterm -e sbcl --load $HOME/.vim/bundle/slimv/slime/start-swank.lisp &'
 endif
 " }}}
-
 " vimwiki {{{
 "
 let path_to_wiki = '$HOME/vimwiki'
@@ -636,10 +635,10 @@ let wiki_2.name = 'My work wiki'
 let wiki_2.syntax = 'default'
 let wiki_2.ext = '.wiki'
 let wiki_2.links_space_char = '_'
-" let wiki_2.template_ext = 'html'
-" let wiki_2.template_path = expand(vimDir . '/myvimwiki/templates')
-" let wiki_2.template_default = expand(vimDir . '/myvimwiki/templates/page.html')
-" let wiki_2.css_name = expand(vimDir . '/myvimwiki/css/base.css')
+let wiki_2.template_ext = '.html'
+let wiki_2.template_path = expand(vimDir . '/myvimwiki/')
+let wiki_2.template_default = 'page'
+let wiki_2.css_name = 'base.css'
 
 let g:vimwiki_list = [wiki_1, wiki_2]
 
