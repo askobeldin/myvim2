@@ -1,4 +1,4 @@
-" Last change: 2026-12-14 11:50:58
+" Last change: 2026-12-14 20:46:55
 "
 "
 " Section variables {{{
@@ -626,6 +626,7 @@ let wiki_1.template_ext = '.html'
 let wiki_1.template_path = expand(vimDir . '/myvimwiki/')
 let wiki_1.template_default = 'page'
 let wiki_1.css_name = 'base.css'
+let wiki_1.diary_header = 'Дневник персональный'
 
 " my work wiki
 let wiki_2 = {}
