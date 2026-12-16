@@ -6,7 +6,7 @@
 "                    @Konfekt
 "                    @tpope (s:Help())
 "                    @lacygoill
-" Last Change:       2026-11-13 13:21:09
+" Last Change:       2026-12-16 16:41:34
 " 2026 Aug 02 by Vim project: Update 'path' setting #20908
 
 " Only do this when not done yet for this buffer
@@ -184,6 +184,30 @@ if !exists("no_plugin_maps") && !exists("no_vim_maps")
   nnoremap <silent><buffer> <C-W>f :<C-U>call vimgoto#Find("\<lt>C-W>F")<CR>
   nnoremap <silent><buffer> <C-W>gf :<C-U>call vimgoto#Find("\<lt>C-W>gF")<CR>
 endif
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+function! MyFoldText()
+    " Получаем первую строку фолда
+    let line = getline(v:foldstart)
+    
+    " Удаляем маркеры фолдов (например, {{{) и лишние пробелы в конце
+    let line = substitute(line, '{\{3,}\d*\s*$', '', '')
+    
+    " Считаем количество свёрнутых строк
+    let lines_count = v:foldend - v:foldstart + 1
+    let lines_count_text = ' [' . lines_count . '] '
+    
+    " Возвращаем итоговую строку
+    return line . ' ...' . lines_count_text
+endfunction
+
+" Применяем функцию
+setlocal foldtext=MyFoldText()
+
+" Дополнительно: убираем стандартные дефисы заполнения справа (ставим пробел)
+setlocal fillchars+=fold:\.
+
 
 " Let the matchit plugin know what items can be matched.
 if exists("loaded_matchit")
