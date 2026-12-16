@@ -1,4 +1,4 @@
-" Last change: 2026-12-14 20:46:55
+" Last change: 2026-12-16 20:16:26
 "
 "
 " Section variables {{{
@@ -466,6 +466,35 @@ function! LastModifiedDate()
     call setpos('.', save_cursor)
   endif
 endfunction
+" }}}
+
+" Секция настроек модного фолдинга {{{
+function! NeatFoldText()
+  " 1. Берем первую строку и убираем маркеры фолдинга и символы комментариев
+  let line = getline(v:foldstart)
+  let cms = split(&commentstring, '%s')
+  let line = substitute(line, '^\s*\(' . join(map(cms, 'escape(v:val, "/*.")'), '\|') . '\)\s*', '', '')
+  let line = substitute(line, '\s*{{{\d*\s*$', '', '')       " }}} - для правильной работы свертки
+  let line = substitute(line, '^\s\+', '', '')
+
+  " 2. Считаем количество строк и процент от всего файла
+  let lines_count = v:foldend - v:foldstart + 1
+  let lines_count_text = printf(' L:%d (%d%%) ', lines_count, (lines_count * 100) / line('$'))
+
+  " 3. Вычисляем ширину окна (учитывая номера строк и колонку знаков)
+  let foldchar = matchstr(&fillchars, 'fold:\zs.')
+  if empty(foldchar) | let foldchar = '·' | endif
+  let winwidth = winwidth(0) - &foldcolumn - (&number ? max([&numberwidth, strlen(line('$')) + 1]) : 0)
+
+  " 4. Собираем итоговую строку с отступом
+  let foldtextstart = '▸ ' . repeat('  ', v:foldlevel - 1) . line . ' '
+  let foldtextlength = strdisplaywidth(foldtextstart . lines_count_text)
+
+  return foldtextstart . repeat(foldchar, max([2, winwidth - foldtextlength])) . lines_count_text
+endfunction
+
+set foldtext=NeatFoldText()
+set fillchars+=fold:·
 " }}}
 
 " Section autocmd groups config {{{

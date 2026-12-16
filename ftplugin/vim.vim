@@ -6,7 +6,7 @@
 "                    @Konfekt
 "                    @tpope (s:Help())
 "                    @lacygoill
-" Last Change:       2026-12-16 16:41:34
+" Last Change:       2026-12-16 20:02:21
 " 2026 Aug 02 by Vim project: Update 'path' setting #20908
 
 " Only do this when not done yet for this buffer
@@ -187,26 +187,34 @@ endif
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-function! MyFoldText()
-    " Получаем первую строку фолда
-    let line = getline(v:foldstart)
-    
-    " Удаляем маркеры фолдов (например, {{{) и лишние пробелы в конце
-    let line = substitute(line, '{\{3,}\d*\s*$', '', '')
-    
-    " Считаем количество свёрнутых строк
-    let lines_count = v:foldend - v:foldstart + 1
-    let lines_count_text = ' [' . lines_count . '] '
-    
-    " Возвращаем итоговую строку
-    return line . ' ...' . lines_count_text
-endfunction
+" function! NeatFoldText()
+"   " 1. Берем первую строку и убираем маркеры фолдинга ({{{1) и символы комментариев
+"   let line = getline(v:foldstart)
+"   let cms = split(&commentstring, '%s')
+"   let line = substitute(line, '^\s*\(' . join(map(cms, 'escape(v:val, "/*.")'), '\|') . '\)\s*', '', '')
+"   let line = substitute(line, '\s*{{{\d*\s*$', '', '')
+"   let line = substitute(line, '^\s\+', '', '')
 
-" Применяем функцию
-setlocal foldtext=MyFoldText()
+"   " 2. Считаем количество строк и процент от всего файла
+"   let lines_count = v:foldend - v:foldstart + 1
+"   let lines_count_text = printf(' L:%d (%d%%) ', lines_count, (lines_count * 100) / line('$'))
 
-" Дополнительно: убираем стандартные дефисы заполнения справа (ставим пробел)
-setlocal fillchars+=fold:\.
+"   " 3. Вычисляем ширину окна (учитывая номера строк и колонку знаков)
+"   let foldchar = matchstr(&fillchars, 'fold:\zs.')
+"   if empty(foldchar) | let foldchar = '·' | endif
+"   let winwidth = winwidth(0) - &foldcolumn - (&number ? max([&numberwidth, strlen(line('$')) + 1]) : 0)
+
+"   " 4. Собираем итоговую строку с отступом
+"   let foldtextstart = '▸ ' . repeat('  ', v:foldlevel - 1) . line . ' '
+"   let foldtextlength = strdisplaywidth(foldtextstart . lines_count_text)
+
+"   return foldtextstart . repeat(foldchar, max([2, winwidth - foldtextlength])) . lines_count_text
+" endfunction
+
+" setlocal foldtext=NeatFoldText()
+
+" setlocal fillchars+=fold:·
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 
 " Let the matchit plugin know what items can be matched.
