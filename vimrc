@@ -1,4 +1,4 @@
-" Last change: 2026-12-16 20:16:26
+" Last change: 2026-12-18 13:22:15
 "
 "
 " Section variables {{{
@@ -112,6 +112,9 @@ Plugin 'ctrlpvim/ctrlp.vim'
 
 " vim-move
 Plugin 'matze/vim-move'
+
+" fuzzbox.vim
+Plugin 'vim-fuzzbox/fuzzbox.vim'
 
 " Scratch window
 "Plugin 'mtth/scratch.vim'
