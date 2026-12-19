@@ -16,7 +16,7 @@ setlocal expandtab
 setlocal softtabstop=4
 
 if v:version >= 902
-	" ver. 9.2
+	" ver. 9.2+
 	setlocal complete=.^10
 else
 	" ver. < 9.2
@@ -31,27 +31,6 @@ if &modifiable
 	setlocal formatoptions-=l
     setlocal wrap
 endif
-
-" function! MyFoldText()
-"     " Получаем первую строку фолда
-"     let line = getline(v:foldstart)
-    
-"     " Удаляем маркеры фолдов (например, {{{) и лишние пробелы в конце
-"     let line = substitute(line, '{\{3,}\d*\s*$', '', '')
-    
-"     " Считаем количество свёрнутых строк
-"     let lines_count = v:foldend - v:foldstart + 1
-"     let lines_count_text = ' [' . lines_count . '] '
-    
-"     " Возвращаем итоговую строку
-"     return line . ' ...' . lines_count_text
-" endfunction
-
-" " Применяем функцию
-" setlocal foldtext=MyFoldText()
-
-" " Дополнительно: убираем стандартные дефисы заполнения справа (ставим пробел)
-" setlocal fillchars+=fold:\ 
 
 
 let b:undo_ftplugin = 'setlocal comments< commentstring<'

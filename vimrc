@@ -1,4 +1,4 @@
-" Last change: 2026-12-18 13:22:15
+" Last change: 2026-12-19 14:58:05
 "
 "
 " Section variables {{{
@@ -86,7 +86,8 @@ Plugin 'kovisoft/slimv'
 Plugin 'vimwiki/vimwiki'
 
 " calendar (modern, with google)
-"Plugin 'itchyny/calendar.vim'
+" не работает с vimwiki!
+" Plugin 'itchyny/calendar.vim'
 
 " этот плагин календарь работает с vimwiki
 Plugin 'mattn/calendar-vim'
@@ -98,7 +99,7 @@ Plugin 'mattn/calendar-vim'
 "Plugin 'DoxygenToolkit.vim'
 
 " ctrlp.vim
-Plugin 'ctrlpvim/ctrlp.vim'
+" Plugin 'ctrlpvim/ctrlp.vim'
 
 " vim-markdown and tabular
 "Plugin 'godlygeek/tabular'
