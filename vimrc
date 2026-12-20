@@ -1,4 +1,4 @@
-" Last change: 2026-12-19 14:58:05
+" Last change: 2026-12-20 18:59:07
 "
 "
 " Section variables {{{
@@ -649,9 +649,10 @@ let g:vimwiki_diary_months = {
 
 " my personal wiki
 let wiki_1 = {}
-let wiki_1.path = expand(path_to_wiki . '/personal')
-let wiki_1.path_html = expand(path_to_wiki . '/personal/html')
-let wiki_1.name = 'My personal wiki'
+" let wiki_1.path = expand(path_to_wiki . '/personal')
+let wiki_1.path = expand(path_to_wiki)
+let wiki_1.path_html = expand(path_to_wiki . '/html')
+let wiki_1.name = 'My wiki'
 let wiki_1.syntax = 'default'
 let wiki_1.ext = '.wiki'
 let wiki_1.links_space_char = '_'
@@ -659,22 +660,28 @@ let wiki_1.template_ext = '.html'
 let wiki_1.template_path = expand(vimDir . '/myvimwiki/')
 let wiki_1.template_default = 'page'
 let wiki_1.css_name = 'base.css'
-let wiki_1.diary_header = 'Дневник персональный'
+let wiki_1.diary_header = 'Дневник'
 
 " my work wiki
-let wiki_2 = {}
-let wiki_2.path = expand(path_to_wiki . '/work')
-let wiki_2.path_html = expand(path_to_wiki . '/work/html')
-let wiki_2.name = 'My work wiki'
-let wiki_2.syntax = 'default'
-let wiki_2.ext = '.wiki'
-let wiki_2.links_space_char = '_'
-let wiki_2.template_ext = '.html'
-let wiki_2.template_path = expand(vimDir . '/myvimwiki/')
-let wiki_2.template_default = 'page'
-let wiki_2.css_name = 'base.css'
+" let wiki_2 = {}
+" let wiki_2.path = expand(path_to_wiki . '/work')
+" let wiki_2.path_html = expand(path_to_wiki . '/work/html')
+" let wiki_2.name = 'My work wiki'
+" let wiki_2.syntax = 'default'
+" let wiki_2.ext = '.wiki'
+" let wiki_2.links_space_char = '_'
+" let wiki_2.template_ext = '.html'
+" let wiki_2.template_path = expand(vimDir . '/myvimwiki/')
+" let wiki_2.template_default = 'page'
+" let wiki_2.css_name = 'base.css'
 
-let g:vimwiki_list = [wiki_1, wiki_2]
+let g:vimwiki_list = [wiki_1]
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+
+
 
 function! VimwikiFoldLevelCustom(lnum)
   let pounds = strlen(matchstr(getline(a:lnum), '^#\+'))
@@ -745,9 +752,5 @@ let g:calendar_monday = 1
 let g:calendar_weeknm = 5
 let g:calendar_number_of_months = 3
 let g:calendar_datetime = 'title'
-" }}}
-" CtrlP {{{
-let g:ctrlp_user_command = 'fd --type f --color=never "" %s'
-let g:ctrlp_use_caching = 0
 " }}}
 " vim: set sw=2 ts=2 sts=2 et tw=80 ft=vim fdm=marker:
