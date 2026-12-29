@@ -1,4 +1,4 @@
-" Last change: 2026-12-20 18:59:07
+" Last change: 2026-12-26 16:58:49
 "
 "
 " Section variables {{{
@@ -181,8 +181,9 @@ set showfulltag
 set report=0
 
 " messages
-set shortmess-=aI
-set shortmess+=T
+" set shortmess-=aI
+" set shortmess+=T
+set shortmess=atoOSTI
 
 " help window
 set helpheight=12
